@@ -1,0 +1,23 @@
+{
+  "fixed": {
+    "apiBase": "https://senactaskapi.db1group.com",
+    "thorUsuario": "SENAC.DEV.THOR",
+    "thorSenha": "Du2Yb6ze",
+    "azureBaseUrl": "https://dev.azure.com/SIG-DN/SIG"
+  },
+  "singleSetup": {
+    "usuarioTask": ""
+  },
+  "defaults": {
+    "periodExample": {
+      "dataInicio": "hoje",
+      "dataFim": "hoje"
+    }
+  },
+  "constraints": {
+    "dataFimMax": "today"
+  },
+  "permissions": {
+    "allowHttpRequests": true
+  }
+}
