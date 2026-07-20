@@ -97,3 +97,20 @@ echo ""
 print_list "Já vinculados" "${already_ok[@]+"${already_ok[@]}"}"
 echo ""
 print_list "Conflitos — resolva manualmente" "${conflicts[@]+"${conflicts[@]}"}"
+
+GITIGNORE="$PROJECT_ROOT/.gitignore"
+gitignore_added=()
+if [[ -f "$GITIGNORE" ]]; then
+  all_names=("${created[@]+"${created[@]}"}" "${already_ok[@]+"${already_ok[@]}"}")
+  if [[ -s "$GITIGNORE" && "$(tail -c1 "$GITIGNORE")" != "" ]]; then
+    echo "" >> "$GITIGNORE"
+  fi
+  for name in "${all_names[@]+"${all_names[@]}"}"; do
+    if ! grep -qxF "$name" "$GITIGNORE" 2>/dev/null; then
+      printf '%s\n' "$name" >> "$GITIGNORE"
+      gitignore_added+=("$name")
+    fi
+  done
+  echo ""
+  print_list "Adicionados ao .gitignore" "${gitignore_added[@]+"${gitignore_added[@]}"}"
+fi

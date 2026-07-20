@@ -99,3 +99,20 @@ if ($privilegeError) {
     Write-Host "  1) Ative o Modo de Desenvolvedor: Configuracoes > Privacidade e seguranca > Para desenvolvedores > Modo de desenvolvedor (ON)."
     Write-Host "  2) Ou abra o PowerShell 'Como Administrador' uma unica vez."
 }
+
+$gitignorePath = Join-Path $projectRoot ".gitignore"
+$gitignoreAdded = @()
+if (Test-Path -LiteralPath $gitignorePath -PathType Leaf) {
+    $allNames = $created + $alreadyOk
+    $existingLines = @(Get-Content -LiteralPath $gitignorePath)
+    foreach ($name in $allNames) {
+        if ($existingLines -notcontains $name) {
+            Add-Content -LiteralPath $gitignorePath -Value $name
+            $gitignoreAdded += $name
+            $existingLines += $name
+        }
+    }
+    Write-Host ""
+    Write-Host "Adicionados ao .gitignore ($($gitignoreAdded.Count)):"
+    $gitignoreAdded | ForEach-Object { Write-Host "  $_" }
+}
